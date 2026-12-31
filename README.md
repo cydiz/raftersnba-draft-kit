@@ -11,6 +11,10 @@ An independent, MIT-licensed, zero-dependency offline companion toolkit, interac
 - **Which Rafters Game? (184 vs 150 vs 30 vs Live):** [https://raftersnba.app/rafters-games](https://raftersnba.app/rafters-games)
 - **About & Verification Notes:** [https://raftersnba.app/about](https://raftersnba.app/about)
 - **Live Offline Companion Web App (GitHub Pages PWA):** [https://cydiz.github.io/raftersnba-draft-kit/](https://cydiz.github.io/raftersnba-draft-kit/)
+- **Hugging Face Static Space:** [https://huggingface.co/spaces/lizhan2026/raftersnba-draft-kit](https://huggingface.co/spaces/lizhan2026/raftersnba-draft-kit) ([Direct App](https://lizhan2026-raftersnba-draft-kit.static.hf.space/))
+- **Notion Player Tutorial Center:** [Rafters NBA Player Tutorial Center](https://frequent-option-c81.notion.site/Rafters-NBA-Player-Tutorial-Center-Five-Pack-Card-Draft-Guide-184-Team-Ladder-4470d247536b81f3b9eaeaa7bcf1ae07)
+- **Interactive Tool & Free Offline ZIP Downloads:** [itch.io (Tools · Free)](https://cydiz.itch.io/raftersnba-draft-kit) · [Gumroad ($0+)](https://cnbroar.gumroad.com/l/raftersnba-draft-kit) · [GitHub Release v1.0.0](https://github.com/cydiz/raftersnba-draft-kit/releases/tag/v1.0.0)
+- **Player Guides & Quick Sandboxes:** [Google Sites Guide](https://sites.google.com/view/rafters-nba-guide) · [Blogger Guide](https://raftersnbaguide.blogspot.com/) · [Telegraph Complete Guide](https://telegra.ph/Rafters-NBA-Complete-Guide-Five-Pack-Card-Draft-Rules-Position-Flexibility--184-Team-Ladder-12-31) · [Public Gist](https://gist.github.com/cydiz/20e0792c97877b645409ec9ed128e751) · [JSFiddle](https://jsfiddle.net/mLac3jdu/) · [Liveweave](https://liveweave.com/n1U8lB)
 
 ## What This Companion Kit Does
 

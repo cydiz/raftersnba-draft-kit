@@ -6,7 +6,7 @@ colorTo: yellow
 sdk: static
 pinned: false
 license: mit
-short_description: Offline position planner & 184-team comparator for Rafters NBA
+short_description: Offline planner & 184-team comparator for Rafters NBA
 ---
 
 # Rafters NBA Draft Kit (Offline Companion App)
