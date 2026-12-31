@@ -1,0 +1,12 @@
+{
+  "packNumber": 1,
+  "filledPositions": [],
+  "rerollAvailable": true,
+  "cards": [
+    { "name": "Joe Johnson", "positions": ["SG", "SF"], "tier": "Silver" },
+    { "name": "Buck Williams", "positions": ["SF", "PF"], "tier": "Silver" },
+    { "name": "Lamar Odom", "positions": ["SF", "PF"], "tier": "Silver" },
+    { "name": "DeAndre Jordan", "positions": ["C"], "tier": "Silver" },
+    { "name": "Grayson Allen", "positions": ["PG"], "tier": "Bronze" }
+  ]
+}

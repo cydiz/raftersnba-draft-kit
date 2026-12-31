@@ -1,0 +1,50 @@
+{
+  "name": "raftersnba-draft-kit",
+  "version": "1.0.0",
+  "description": "Offline companion toolkit, position flexibility planner, 184-team ladder run comparator, and player guides for Rafters NBA (Draft Dawg five-pack basketball card draft).",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "bin": {
+    "raftersnba-kit": "./bin/raftersnba-kit.js"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "bin/",
+    "src/",
+    "guides/",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node --test test/kit.test.js"
+  },
+  "keywords": [
+    "rafters-nba",
+    "basketball",
+    "nba",
+    "card-draft",
+    "draft-planner",
+    "offline-tool",
+    "cli",
+    "browser-game"
+  ],
+  "license": "MIT",
+  "homepage": "https://raftersnba.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cydiz/raftersnba-draft-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cydiz/raftersnba-draft-kit/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

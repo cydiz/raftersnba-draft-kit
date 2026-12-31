@@ -1,0 +1,26 @@
+{
+  "name": "Rafters NBA Draft Kit",
+  "short_name": "Rafters Kit",
+  "description": "Offline position flexibility planner, 184-team ladder run comparator, and game finder for Rafters NBA (raftersnba.app).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c0b16",
+  "theme_color": "#141126",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

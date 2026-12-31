@@ -1,0 +1,12 @@
+{
+  "label": "Guide Walkthrough Run",
+  "rank": 128,
+  "rerollUsed": false,
+  "lineup": {
+    "PG": { "player": "Doug Collins", "tier": "Silver" },
+    "SG": { "player": "Joe Johnson", "tier": "Silver" },
+    "SF": { "player": "Vince Carter", "tier": "Gold" },
+    "PF": { "player": "Anthony Davis", "tier": "Legend" },
+    "C": { "player": "Andre Drummond", "tier": "Silver" }
+  }
+}

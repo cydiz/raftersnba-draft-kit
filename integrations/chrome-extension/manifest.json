@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Rafters NBA Draft Kit",
+  "version": "1.0.0",
+  "description": "Zero-permission offline position flexibility planner, 184-team ladder comparator, and game finder for Rafters NBA (raftersnba.app).",
+  "permissions": [],
+  "action": {
+    "default_title": "Rafters NBA Draft Kit",
+    "default_popup": "index.html",
+    "default_icon": {
+      "192": "icon-192.png"
+    }
+  },
+  "icons": {
+    "192": "icon-192.png",
+    "512": "icon-512.png"
+  }
+}

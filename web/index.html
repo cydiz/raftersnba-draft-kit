@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafters NBA Draft Kit — Offline Position Planner &amp; 184-Team Run Comparator</title>
+  <meta name="description" content="Free offline companion tool for Rafters NBA (Draft Dawg five-pack card draft). Plan dual-position picks, check re-roll timing, compare 1-184 ladder runs, export CSV, and disambiguate the four Rafters sites.">
+  <meta name="theme-color" content="#141126">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand-block">
+        <span class="badge">OFFLINE COMPANION · MIT</span>
+        <h1>Rafters NBA Draft Kit</h1>
+        <p class="subtitle">Position flexibility planner, 184-team ladder comparator &amp; CSV logger for <a href="https://raftersnba.app/" target="_blank" rel="noopener">Rafters NBA</a> (Draft Dawg's five-pack card draft).</p>
+      </div>
+      <nav class="top-links" aria-label="Rafters NBA official guide links">
+        <a class="cta" href="https://raftersnba.app/#play" target="_blank" rel="noopener">Play Rafters NBA ↗</a>
+        <a href="https://raftersnba.app/how-to-play" target="_blank" rel="noopener">How to Play</a>
+        <a href="https://raftersnba.app/rafters-games" target="_blank" rel="noopener">Compare 4 Games</a>
+        <a href="https://raftersnba.app/about" target="_blank" rel="noopener">About Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Companion tools">
+      <button type="button" role="tab" id="tab-pack" aria-selected="true" aria-controls="panel-pack">1. Pack &amp; Position Planner</button>
+      <button type="button" role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare">2. 184-Team Run Comparator</button>
+      <button type="button" role="tab" id="tab-finder" aria-selected="false" aria-controls="panel-finder">3. Which Rafters Game?</button>
+    </nav>
+
+    <!-- PANEL 1: PACK & POSITION PLANNER -->
+    <section id="panel-pack" class="panel" role="tabpanel" aria-labelledby="tab-pack">
+      <div class="panel-head">
+        <div>
+          <h2>Five-Pack Position Flexibility &amp; Lockout Planner</h2>
+          <p>Mark filled slots and inspect how dual-position picks preserve adjacent bridges (<code>PG/SG</code>, <code>SG/SF</code>, <code>SF/PF</code>, <code>PF/C</code>) before spending your single re-roll. Full rules at <a href="https://raftersnba.app/how-to-play" target="_blank" rel="noopener">raftersnba.app/how-to-play</a>.</p>
+        </div>
+        <div class="presets">
+          <button type="button" class="btn-ghost" id="preset-pack1">Load Pack 1 Walkthrough</button>
+          <button type="button" class="btn-ghost" id="preset-pack5">Load Pack 5 Lockout</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <label>
+          <span>Pack Number (1–5)</span>
+          <select id="pack-number">
+            <option value="1">Pack 1 of 5</option>
+            <option value="2">Pack 2 of 5</option>
+            <option value="3">Pack 3 of 5</option>
+            <option value="4">Pack 4 of 5</option>
+            <option value="5">Pack 5 of 5</option>
+          </select>
+        </label>
+
+        <fieldset class="slot-checks">
+          <legend>Already Filled Positions</legend>
+          <label><input type="checkbox" name="filled" value="PG"> PG</label>
+          <label><input type="checkbox" name="filled" value="SG"> SG</label>
+          <label><input type="checkbox" name="filled" value="SF"> SF</label>
+          <label><input type="checkbox" name="filled" value="PF"> PF</label>
+          <label><input type="checkbox" name="filled" value="C"> C</label>
+        </fieldset>
+
+        <label class="toggle-box">
+          <input type="checkbox" id="reroll-available" checked>
+          <span>Run re-roll still available (1 per run)</span>
+        </label>
+      </div>
+
+      <div class="card-table-wrap">
+        <table class="card-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player / Mystery</th>
+              <th>Positions (e.g. SG/SF, C, ANY)</th>
+              <th>Tier</th>
+              <th>Mystery?</th>
+            </tr>
+          </thead>
+          <tbody id="pack-rows"></tbody>
+        </table>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="btn-analyze-pack">Analyze Pack &amp; Flexibility</button>
+      </div>
+
+      <div id="pack-error" class="alert error" role="alert" hidden></div>
+      <div id="pack-output" class="output" aria-live="polite"></div>
+    </section>
+
+    <!-- PANEL 2: RUN COMPARATOR & CSV EXPORT -->
+    <section id="panel-compare" class="panel" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>184-Team Ladder Run Comparator &amp; CSV Logger</h2>
+          <p>Compare two completed <a href="https://raftersnba.app/" target="_blank" rel="noopener">Rafters NBA</a> runs on Draft Dawg's 1–184 historic ladder. Signed delta is strictly <strong>A − B</strong> (negative means Run A finished higher because <code>#1</code> is best). Consecutive Top-25 finishes build a Hot Streak.</p>
+        </div>
+        <div class="presets">
+          <button type="button" class="btn-ghost" id="preset-compare-default">Load Top-25 vs Walkthrough</button>
+          <button type="button" class="btn-ghost" id="preset-compare-tie">Load Tie (#25 vs #25)</button>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="run-box" data-run="A">
+          <h3>Run A</h3>
+          <div class="run-meta">
+            <label><span>Label</span><input type="text" id="a-label" value="Top-25 Hot Streak"></label>
+            <label><span>Rank (1–184)</span><input type="number" id="a-rank" min="1" max="184" step="1" value="19"></label>
+            <label class="inline-check"><input type="checkbox" id="a-reroll" checked> Re-roll used</label>
+          </div>
+          <div id="a-slots" class="slot-inputs"></div>
+        </div>
+
+        <div class="run-box" data-run="B">
+          <h3>Run B</h3>
+          <div class="run-meta">
+            <label><span>Label</span><input type="text" id="b-label" value="Guide Walkthrough"></label>
+            <label><span>Rank (1–184)</span><input type="number" id="b-rank" min="1" max="184" step="1" value="128"></label>
+            <label class="inline-check"><input type="checkbox" id="b-reroll"> Re-roll used</label>
+          </div>
+          <div id="b-slots" class="slot-inputs"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="btn-compare">Compare Runs (A − B)</button>
+        <button type="button" class="btn-secondary" id="btn-export-csv">Download CSV</button>
+        <button type="button" class="btn-secondary" id="btn-export-json">Download JSON</button>
+      </div>
+
+      <div id="compare-error" class="alert error" role="alert" hidden></div>
+      <div id="compare-output" class="output" aria-live="polite"></div>
+    </section>
+
+    <!-- PANEL 3: WHICH RAFTERS GAME FINDER -->
+    <section id="panel-finder" class="panel" role="tabpanel" aria-labelledby="tab-finder" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>Which Rafters Basketball Site Did You Play?</h2>
+          <p>Four different basketball sites share the Rafters name. Enter a number or clue from your screen, or read the full breakdown at <a href="https://raftersnba.app/rafters-games" target="_blank" rel="noopener">raftersnba.app/rafters-games</a>.</p>
+        </div>
+      </div>
+
+      <div class="finder-bar">
+        <input type="text" id="finder-input" placeholder="Try 184, 150, 30, daily, steam, challenge, or live…" value="184" aria-label="Screen clue">
+        <button type="button" class="btn-primary" id="btn-find-game">Identify Site</button>
+      </div>
+
+      <div class="chip-row">
+        <button type="button" class="chip" data-clue="184">Rank / 184</button>
+        <button type="button" class="chip" data-clue="150">Rank / 150 (Daily)</button>
+        <button type="button" class="chip" data-clue="steam">30 Clubs (Steam)</button>
+        <button type="button" class="chip" data-clue="live">Live Scores (HQ)</button>
+      </div>
+
+      <div id="finder-output" class="output" aria-live="polite"></div>
+    </section>
+
+    <section class="resources-box" aria-label="Rafters NBA Guide and Resources">
+      <h2>Rafters NBA Guides &amp; Verified Resources</h2>
+      <ul class="resource-list">
+        <li><a href="https://raftersnba.app/" target="_blank" rel="noopener">Play Rafters NBA Free Online</a> — Embedded Draft Dawg five-pack card draft, Pack 1 walkthrough, and 10-question FAQ.</li>
+        <li><a href="https://raftersnba.app/how-to-play" target="_blank" rel="noopener">How to Play Rafters NBA</a> — Position tag guide (PG/SG/SF/PF/C), two-position strategy, re-rolls, five card tiers, and 184-team ladder rules.</li>
+        <li><a href="https://raftersnba.app/rafters-games" target="_blank" rel="noopener">Which Rafters Game? (184 vs 150 vs 30 vs Live)</a> — Side-by-side comparison of Draft Dawg's Rafters, RaftersNBA.com, Rafters on Steam, and Rafters HQ.</li>
+        <li><a href="https://raftersnba.app/about" target="_blank" rel="noopener">About Rafters NBA &amp; Verification Method</a> — How each five-pack walkthrough is tested and what one result can and cannot prove.</li>
+        <li><a href="https://raftersnba.app/contact" target="_blank" rel="noopener">Report a Guide Correction</a> — Send a note if a Draft Dawg card tag or screen prompt changes.</li>
+        <li><a href="https://github.com/cydiz/raftersnba-draft-kit" target="_blank" rel="noopener">Open-Source MIT Repository &amp; CLI</a> — Node.js CLI, ESM library, tests, and offline guides on GitHub.</li>
+      </ul>
+      <p class="disclaimer">Independent MIT-licensed offline companion utility. Unaffiliated with Draft Dawg, the NBA, its teams, or players. Official 184-team ranks are calculated solely by Draft Dawg's hidden rating model.</p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

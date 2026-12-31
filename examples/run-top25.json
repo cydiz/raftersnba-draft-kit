@@ -1,0 +1,12 @@
+{
+  "label": "Top-25 Hot Streak Example",
+  "rank": 19,
+  "rerollUsed": true,
+  "lineup": {
+    "PG": { "player": "Chris Paul", "tier": "Legend" },
+    "SG": { "player": "Klay Thompson", "tier": "Gold" },
+    "SF": { "player": "Scottie Pippen", "tier": "Legend" },
+    "PF": { "player": "Tim Duncan", "tier": "Rafters" },
+    "C": { "player": "Alonzo Mourning", "tier": "Gold" }
+  }
+}
